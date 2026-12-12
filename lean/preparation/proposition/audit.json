@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included by the source convention of a nonnegative index. Zero and each even dimension fail the oddness hypothesis.",
+      "clause": "odd-dimension",
+      "conclusion": "The target asserts absence of localization in each dimension admitted by this guard, through the spectral uniformity assertion that follows.",
+      "definitions": "The dimension is the number of coin directions, equal to one more than the index appearing in Lemma 2.1 of the paper.",
+      "dependencies": "Lemma 2.1 identifies the subset graph with the hypercube of the stated dimension. The model then uses that dimension in its coupling.",
+      "hypotheses": "Oddness of a natural number implies positivity, which supplies the positivity assumed in the displayed coupling and coin formulas.",
+      "nonvacuity": "The dimension guard has admissible cases, starting with dimension one and continuing through every larger odd dimension.",
+      "quantifiers": "The paper asks for absence in every odd dimension, and the first Lean binder ranges over all natural dimensions subject to oddness.",
+      "scope_and_credit": "The odd dimensional question is attributed to Ce Wang and is posed in the open questions paragraph on page fifteen of the first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and full subsets are both vertices. At dimension one there are two vertices and one direction, and the same definitions apply.",
+      "clause": "spin-and-state-domains",
+      "conclusion": "For each admissible spin and nonzero amplitude array, the spectral implication below requires equality of position weights whenever the eigenvector equations hold.",
+      "definitions": "A finite subset of the coin directions is a vertex. The curried complex amplitude function gives one coordinate for each vertex and direction.",
+      "dependencies": "Lemma 2.1 identifies the direction and vertex sets. Proposition 3.4 supplies spin sectors, and Theorem 4.2 uses nonzero spectral vectors.",
+      "hypotheses": "At each vertex the spin value is either one or negative one. The pointwise constraint permits independent choices at distinct vertices.",
+      "nonvacuity": "The all positive assignment is an admissible spin. Each positive dimension has a coin direction and a vertex, so nonzero arrays exist.",
+      "quantifiers": "At every odd dimension the target tests every spin assignment obeying the vertexwise sign condition and every nonzero complex amplitude array.",
+      "scope_and_credit": "The model and choice of domains come from Ce Wang. The all positive spin setting of Conjecture 4.1 belongs to the separate even dimensional question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Toggling one available direction produces a valid subset even at the empty or full vertex. The positive dimension makes both divisions meaningful.",
+      "clause": "reduced-grover-step",
+      "conclusion": "The Grover coefficient is twice the inverse dimension multiplying the coin sum, followed by subtraction of the matching input amplitude. The result equals the eigenvalue times the output component.",
+      "definitions": "The predecessor toggles the output direction in the output vertex. Both the phase and the entire coin action use that predecessor.",
+      "dependencies": "Proposition 3.4 and equation 3.14 fix the direction of the shift and phase. The coin and cardinality coupling are specified on page twelve.",
+      "hypotheses": "The phase contains the negative imaginary unit times pi, the predecessor cardinality, and its spin, divided by the positive dimension.",
+      "nonvacuity": "For each admissible positive dimension and spin, the formula defines a linear operator on a nonzero finite dimensional complex space.",
+      "quantifiers": "The Lean hypothesis applies the equation at every output vertex and direction, with the coin sum over all input directions.",
+      "scope_and_credit": "The step is the Grover specialization of the reduced operator in Ce Wang’s paper, with the scalar phase retained for each spin sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is excluded by the criterion. A complex parameter imposes a condition on the weights only when a nonzero eigenvector exists.",
+      "clause": "spectral-quantifier",
+      "conclusion": "Every vector in each eigenspace is required to have equal position weights. This includes eigenvalues other than one and linear combinations within a degenerate eigenspace.",
+      "definitions": "A spectral vector satisfies the eigenvector identity as an array, encoded by equality in every vertex and direction component.",
+      "dependencies": "Definition 4.1 and Theorem 4.2 equate localization with existence of a sector, eigenvalue and nonzero spectral vector with nonconstant marginals.",
+      "hypotheses": "A nonzero amplitude array and the component eigenvector equations together imply that the chosen complex parameter is an actual eigenvalue.",
+      "nonvacuity": "A positive dimension gives a nonzero finite dimensional complex state space. The reduced operator has eigenvalues and corresponding nonzero eigenvectors.",
+      "quantifiers": "The complex eigenvalue and amplitude array are universally quantified. The eigenvector test applies to every spectral vector in each admissible spin sector.",
+      "scope_and_credit": "Ce Wang’s conclusion explicitly calls for exclusion in every eigenspace. The eigenvalue one analysis in the paper has narrower spectral scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sums contain one term at dimension one. The empty and full vertices remain eligible for comparison in every admitted dimension.",
+      "clause": "uniform-position-weights",
+      "conclusion": "Pairwise equality of the weights is exactly constancy across vertices. A single admissible eigenvector with unequal weights at two vertices disproves the frozen proposition.",
+      "definitions": "The position weight is the squared norm of the position projection, computed in coin coordinates as the sum of squared complex magnitudes.",
+      "dependencies": "Theorem 4.2 identifies localization with existence of a spin sector and spectral vector with nonuniform weights, through the time average formula.",
+      "hypotheses": "The comparison concerns a nonzero eigenvector. Normalization multiplies every position weight by the same positive factor, preserving equalities and inequalities.",
+      "nonvacuity": "Positive dimensions have at least two distinct vertices and nonempty coin directions, so uniformity is a substantive condition.",
+      "quantifiers": "Within the spectral implication, the two vertices are universally quantified independently, and the sums range over every coin direction.",
+      "scope_and_credit": "The frozen conclusion asserts absence of localization as asked by Ce Wang. The even dimensional fixed point conjecture remains a distinct statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "056ccd14bbfacc22acad5cda3de8a6f515cff09f89f8691918531a87b1e7f147",
+  "repository": "lean4human/L4H-20261212-012306-E0F0-OddHypercubesExcludeDisorderFreeLocalization",
+  "reviewer_operation": "site-review-o8QI6xFEE_tsUnIjwSrOVSG-iwPPR60SN4_8gbKS7pw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the two odd dimensional sentences on page fifteen by expressing the absence of localization across all spin sectors and all eigenspaces. Lemma 2.1, Proposition 3.4 and the Grover specialization on page twelve determine the finite state space and the component evolution. Definition 4.1 and Theorem 4.2 convert the time averaged question to pairwise equality of position weights for every nonzero eigenvector. All premises and the conclusion occur in the anchored clauses.",
+  "source_digest": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1",
+  "target_id": "proposition"
+}
