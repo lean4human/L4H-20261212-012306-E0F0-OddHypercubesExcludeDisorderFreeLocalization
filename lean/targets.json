@@ -24,6 +24,30 @@
           "value": "此题检验维数为奇数时，自旋耦合 Grover 模型的长期位置概率是否必为均匀分布。反例可指出发生局域化的奇数维自旋扇区及相应的谱态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is admitted and has two vertices. Zero and all even dimensions are excluded by the oddness condition.",
+        "correspondence": {
+          "conclusion": "The position weight must be the same at every pair of vertices in each eigenspace of each allowed spin sector.",
+          "correspondence": "Lemma 2.1 gives the subset presentation, Proposition 3.4 gives the reduced operator, and Theorem 4.2 identifies the negation of localization with universal weight equality.",
+          "definitions": "Vertices are subsets of the direction set. A spin is an independent sign at each vertex, and states are complex arrays indexed by vertices and directions.",
+          "hypotheses": "The dimension is odd and positive. The array is nonzero and satisfies the eigenvector equations of the reduced walk for the chosen spin.",
+          "reviewer": "site-review-o8QI6xFEE_tsUnIjwSrOVSG-iwPPR60SN4_8gbKS7pw",
+          "scope": "This is the odd dimensional question posed in the conclusion. Conjecture 4.1 covers even dimensions at least four, and the earlier page fifteen remark also raises dimension two.",
+          "source_statement": "Ce Wang asks in Section Five, page fifteen, whether the Grover walk with distance dependent coupling has no disorder free localization in odd dimensions."
+        },
+        "dependencies": "The target uses Mathlib for finite sets, complex exponentiation and norms. The paper establishes the operator formula and the spectral equivalence to the time averaged formulation.",
+        "domains": "Natural dimensions, finite subsets of a finite direction set, complex signs constrained to one or negative one, and complex coin amplitudes.",
+        "evidence": {
+          "audit_sha256": "a28bea68dba893fd1d380b89605b970812656dbb4806ae6f79e3b91a36b6c554",
+          "owner_pull_request": 1,
+          "proposal_sha256": "056ccd14bbfacc22acad5cda3de8a6f515cff09f89f8691918531a87b1e7f147"
+        },
+        "nonvacuity": "Each admitted dimension has vertices and coin directions, admissible spin assignments and a nonzero complex state space. Its reduced unitary operator has nonzero eigenvectors.",
+        "preparer": "site-publication-beed510dd58119ed8d4f5eb240a88d31dc4babfe",
+        "reviewer": "site-review-o8QI6xFEE_tsUnIjwSrOVSG-iwPPR60SN4_8gbKS7pw",
+        "source_sha256": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1",
+        "target_digest": "9d9105411dba7c4199f01195541b3662bff57b9ec5b0abe54c3df82d550276e0"
+      },
       "source": {
         "authors": [
           "Ce Wang"
@@ -34,7 +58,7 @@
         "revision": "beed510dd58119ed8d4f5eb240a88d31dc4babfe",
         "sha256": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d9105411dba7c4199f01195541b3662bff57b9ec5b0abe54c3df82d550276e0"
     }
   }
