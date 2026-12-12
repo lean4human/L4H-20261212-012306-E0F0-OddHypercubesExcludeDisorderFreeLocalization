@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the spin-coupled Grover walk with the distance-dependent coupling below, is disorder-free localization absent in every positive odd dimension?",
+      "id": "odd-dimension",
+      "lean_fragment": "  ∀ (d : ℕ), Odd d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D=\\{0,\\ldots,d-1\\}$ be the coin directions and $V=\\mathcal{P}(D)$ the set of vertices. A spin configuration assigns a sign $s_x\\in\\{-1,1\\}$ to each vertex $x\\in V$. A position and coin state is a complex amplitude function $u:V\\times D\\to\\mathbb{C}$. The coupling angle at $x$ is $\\phi_x=\\pi|x|/d$. Write $\\triangle$ for symmetric difference. The reduced Grover step acts by",
+      "id": "spin-and-state-domains",
+      "lean_fragment": "    ∀ (spin : Finset (Fin d) → ℂ),\n      (∀ vertex, spin vertex = 1 ∨ spin vertex = -1) →\n      ∀ (eigenvalue : ℂ) (amplitude : Finset (Fin d) → Fin d → ℂ),\n        amplitude ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D=\\{0,\\ldots,d-1\\}$ be the coin directions and $V=\\mathcal{P}(D)$ the set of vertices. A spin configuration assigns a sign $s_x\\in\\{-1,1\\}$ to each vertex $x\\in V$. A position and coin state is a complex amplitude function $u:V\\times D\\to\\mathbb{C}$. The coupling angle at $x$ is $\\phi_x=\\pi|x|/d$. Write $\\triangle$ for symmetric difference. The reduced Grover step acts by\n$$\n(W_su)(x,k)\n= \\exp\\!\\left(-i\\,\\frac{\\pi |x\\triangle\\{k\\}|}{d}\\,s_{x\\triangle\\{k\\}}\\right)\n   \\left(\\frac{2}{d}\\sum_{j\\in D}u(x\\triangle\\{k\\},j)-u(x\\triangle\\{k\\},k)\\right).\n$$",
+      "id": "reduced-grover-step",
+      "lean_fragment": "        (∀ (vertex : Finset (Fin d)) (direction : Fin d),\n          let predecessor := symmDiff vertex {direction}\n          Complex.exp\n              (-(Complex.ofReal (Real.pi * (predecessor.card : ℝ) / (d : ℝ))) *\n                Complex.I * spin predecessor) *\n              ((2 / (d : ℂ)) * Finset.sum Finset.univ (fun j : Fin d => amplitude predecessor j) -\n                amplitude predecessor direction) =\n            eigenvalue * amplitude vertex direction) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Wang's spectral criterion, this asks whether for every positive odd dimension $d$, every spin configuration $s$, every eigenvalue $\\lambda$ of $W_s$, and every nonzero state $u$ satisfying $W_su=\\lambda u$, the position weights satisfy",
+      "id": "spectral-quantifier",
+      "lean_fragment": "      ∀ (eigenvalue : ℂ) (amplitude : Finset (Fin d) → Fin d → ℂ),\n        amplitude ≠ 0 →\n        (∀ (vertex : Finset (Fin d)) (direction : Fin d),\n          let predecessor := symmDiff vertex {direction}\n          Complex.exp\n              (-(Complex.ofReal (Real.pi * (predecessor.card : ℝ) / (d : ℝ))) *\n                Complex.I * spin predecessor) *\n              ((2 / (d : ℂ)) * Finset.sum Finset.univ (fun j : Fin d => amplitude predecessor j) -\n                amplitude predecessor direction) =\n            eigenvalue * amplitude vertex direction) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k\\in D}|u(x,k)|^2=\\sum_{k\\in D}|u(y,k)|^2\n\\qquad\\text{for all }x,y\\in V.\n$$\nProve the assertion or give a counterexample.",
+      "id": "uniform-position-weights",
+      "lean_fragment": "        ∀ (left right : Finset (Fin d)),\n          Finset.sum Finset.univ (fun k : Fin d => ‖amplitude left k‖ ^ 2) =\n            Finset.sum Finset.univ (fun k : Fin d => ‖amplitude right k‖ ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-beed510dd58119ed8d4f5eb240a88d31dc4babfe",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses absence of localization as equality of position weights at all pairs of vertices for every nonzero eigenvector in every spin sector of each positive odd dimension.",
+      "credit": "Ce Wang posed the odd dimensional question in the conclusion of the first preprint. Wang also established the spectral criterion and gave explicit localizing fixed points in dimensions four and six.",
+      "motivation": "The question asks whether odd dimension forces a uniform time average of the position distribution in every spin sector of the Grover walk with coupling proportional to the distance from the empty vertex.",
+      "statement": "For the spin-coupled Grover walk with the distance-dependent coupling below, is disorder-free localization absent in every positive odd dimension?\n\nBy Wang's spectral criterion, this asks whether for every positive odd dimension $d$, every spin configuration $s$, every eigenvalue $\\lambda$ of $W_s$, and every nonzero state $u$ satisfying $W_su=\\lambda u$, the position weights satisfy\n$$\n\\sum_{k\\in D}|u(x,k)|^2=\\sum_{k\\in D}|u(y,k)|^2\n\\qquad\\text{for all }x,y\\in V.\n$$\nProve the assertion or give a counterexample.",
+      "title": "Is disorder-free localization absent on odd-dimensional hypercubes?"
+    },
+    "zh": {
+      "contribution": "形式命题要求对每个正奇数维、每种自旋构型和每个非零特征向量，任意两个顶点的位置权重均相等。这是谱判据给出的局域化缺失条件。",
+      "credit": "Ce Wang 在预印本第一版结语中提出奇数维问题，给出了判断无序自由局域化的谱判据，并在四维和六维构造了产生局域化的不动点。",
+      "motivation": "耦合角与顶点到空集顶点的距离成正比。此题询问在所有奇数维及其每个自旋扇区中，Grover 游走的长期平均位置分布是否总是均匀。",
+      "statement": "对下述采用距离依赖耦合的自旋耦合 Grover 游走，是否在每个正奇数维都不存在无序自由局域化？\n\n由 Wang 的谱判据，问题等价于判断以下断言是否成立。对每个正奇数维数 $d$、每种自旋构型 $s$、$W_s$ 的每个特征值 $\\lambda$，以及每个满足 $W_su=\\lambda u$ 的非零态 $u$，位置权重都满足\n$$\n\\sum_{k\\in D}|u(x,k)|^2=\\sum_{k\\in D}|u(y,k)|^2\n\\qquad\\text{对所有 }x,y\\in V.\n$$\n请证明该断言或给出反例。",
+      "title": "奇数维超立方体上是否不存在无序自由局域化？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012306-E0F0-OddHypercubesExcludeDisorderFreeLocalization",
+  "review_scope": {
+    "boundary_cases": "Dimension one is admitted and has two vertices. Zero and all even dimensions are excluded by the oddness condition.",
+    "correspondence": {
+      "conclusion": "The position weight must be the same at every pair of vertices in each eigenspace of each allowed spin sector.",
+      "correspondence": "Lemma 2.1 gives the subset presentation, Proposition 3.4 gives the reduced operator, and Theorem 4.2 identifies the negation of localization with universal weight equality.",
+      "definitions": "Vertices are subsets of the direction set. A spin is an independent sign at each vertex, and states are complex arrays indexed by vertices and directions.",
+      "hypotheses": "The dimension is odd and positive. The array is nonzero and satisfies the eigenvector equations of the reduced walk for the chosen spin.",
+      "reviewer": "site-review-o8QI6xFEE_tsUnIjwSrOVSG-iwPPR60SN4_8gbKS7pw",
+      "scope": "This is the odd dimensional question posed in the conclusion. Conjecture 4.1 covers even dimensions at least four, and the earlier page fifteen remark also raises dimension two.",
+      "source_statement": "Ce Wang asks in Section Five, page fifteen, whether the Grover walk with distance dependent coupling has no disorder free localization in odd dimensions."
+    },
+    "dependencies": "The target uses Mathlib for finite sets, complex exponentiation and norms. The paper establishes the operator formula and the spectral equivalence to the time averaged formulation.",
+    "domains": "Natural dimensions, finite subsets of a finite direction set, complex signs constrained to one or negative one, and complex coin amplitudes.",
+    "nonvacuity": "Each admitted dimension has vertices and coin directions, admissible spin assignments and a nonzero complex state space. Its reduced unitary operator has nonzero eigenvectors.",
+    "preparer": "site-publication-beed510dd58119ed8d4f5eb240a88d31dc4babfe",
+    "reviewer": "site-review-o8QI6xFEE_tsUnIjwSrOVSG-iwPPR60SN4_8gbKS7pw",
+    "source_sha256": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1",
+    "target_digest": "9d9105411dba7c4199f01195541b3662bff57b9ec5b0abe54c3df82d550276e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ce Wang"
+    ],
+    "locator": "Section Five, page fifteen, the sentences on odd dimensions in the paragraph on open questions.",
+    "path": "README.md",
+    "prior_credit": "Ce Wang defines disorder-free localization and proves its spectral criterion in Section Four. His even-dimensional constructions establish localization in dimensions four and six.",
+    "revision": "beed510dd58119ed8d4f5eb240a88d31dc4babfe",
+    "sha256": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1"
+  },
+  "source_digest": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1",
+  "sources": {
+    "README.md": {
+      "sha256": "d16330bdad05e8f991035b9b65d7c560b5ec922b23492de5365d0c820f2fc7e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), Odd d →\n    ∀ (spin : Finset (Fin d) → ℂ),\n      (∀ vertex, spin vertex = 1 ∨ spin vertex = -1) →\n      ∀ (eigenvalue : ℂ) (amplitude : Finset (Fin d) → Fin d → ℂ),\n        amplitude ≠ 0 →\n        (∀ (vertex : Finset (Fin d)) (direction : Fin d),\n          let predecessor := symmDiff vertex {direction}\n          Complex.exp\n              (-(Complex.ofReal (Real.pi * (predecessor.card : ℝ) / (d : ℝ))) *\n                Complex.I * spin predecessor) *\n              ((2 / (d : ℂ)) * Finset.sum Finset.univ (fun j : Fin d => amplitude predecessor j) -\n                amplitude predecessor direction) =\n            eigenvalue * amplitude vertex direction) →\n        ∀ (left right : Finset (Fin d)),\n          Finset.sum Finset.univ (fun k : Fin d => ‖amplitude left k‖ ^ 2) =\n            Finset.sum Finset.univ (fun k : Fin d => ‖amplitude right k‖ ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "9d9105411dba7c4199f01195541b3662bff57b9ec5b0abe54c3df82d550276e0"
+  },
+  "target_id": "proposition"
+}
